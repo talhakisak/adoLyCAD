@@ -172,3 +172,15 @@ mod tests {
         assert!((m.length - PI).abs() < 1e-10);
     }
 }
+
+
+/// Read a native DWG file and return the number of decoded model entities.
+/// This is the first DWG-reader adapter; Android rendering and per-entity
+/// normalization are separate steps and are not implied by this count.
+pub fn read_dwg_entity_count(path: impl AsRef<std::path::Path>) -> Result<usize, String> {
+    let mut reader = acadrust::DwgReader::from_file(path.as_ref())
+        .map_err(|e| format!("DWG open failed: {e}"))?;
+    let document = reader.read()
+        .map_err(|e| format!("DWG decode failed: {e}"))?;
+    Ok(document.entities().count())
+}
