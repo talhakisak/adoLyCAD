@@ -1,0 +1,10 @@
+[package]
+name = "talha-cad-engine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Offline 2D geometry and quantity-takeoff core for Talha CAD"
+
+[lib]
+name = "talha_cad_engine"
+path = "src/lib.rs"
