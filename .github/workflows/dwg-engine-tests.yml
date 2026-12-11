@@ -1,0 +1,26 @@
+name: Test Talha CAD geometry engine
+
+on:
+  push:
+    branches: [dwg-engine-foundation]
+    paths:
+      - "engine/**"
+      - ".github/workflows/dwg-engine-tests.yml"
+  pull_request:
+    paths:
+      - "engine/**"
+      - ".github/workflows/dwg-engine-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run geometry engine tests
+        working-directory: engine
+        run: cargo test --all-targets
