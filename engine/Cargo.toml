@@ -3,8 +3,11 @@ name = "talha-cad-engine"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-description = "Offline 2D geometry and quantity-takeoff core for Talha CAD"
+description = "Offline DWG/DXF reading, 2D geometry and quantity-takeoff core for BadiCAD"
 
 [lib]
 name = "talha_cad_engine"
 path = "src/lib.rs"
+
+[dependencies]
+acadrust = { version = "0.6.9", default-features = false }
