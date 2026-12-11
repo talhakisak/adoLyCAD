@@ -28,7 +28,7 @@ class MainActivity : Activity() {
             setBackgroundColor(Color.rgb(238, 241, 245))
         }
         val header = TextView(this).apply {
-            text = "TALHA CAD   •   0.1.0"
+            text = "BADICAD   •   0.1.0"
             textSize = 18f
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER_VERTICAL
@@ -90,7 +90,7 @@ class MainActivity : Activity() {
         val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = "application/dxf"
-            putExtra(Intent.EXTRA_TITLE, "TalhaCAD-cizim.dxf")
+            putExtra(Intent.EXTRA_TITLE, "BadiCAD-cizim.dxf")
         }
         @Suppress("DEPRECATION")
         startActivityForResult(intent, 4102)
