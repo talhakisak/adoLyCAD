@@ -1,0 +1,49 @@
+name: Build CADView Android test APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/cadview-android.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout CADView source
+        uses: actions/checkout@v5
+        with:
+          repository: code592/CADView
+          ref: main
+          path: CADView
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.1"
+          channel: stable
+          cache: true
+
+      - name: Set up Rust Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,x86_64-linux-android
+
+      - name: Install Flutter dependencies
+        working-directory: CADView
+        run: flutter pub get
+
+      - name: Build Community debug APK
+        working-directory: CADView
+        run: flutter build apk --debug --flavor community --dart-define=CADVIEW_DISTRIBUTION=community
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CADView-Community-debug-APK
+          path: CADView/build/app/outputs/flutter-apk/app-community-debug.apk
+          if-no-files-found: error
+          retention-days: 14
