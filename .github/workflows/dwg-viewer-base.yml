@@ -45,6 +45,25 @@ jobs:
         working-directory: izcad
         run: npm ci
 
+      - name: Reduce peak DWG conversion memory for larger drawings
+        working-directory: izcad
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("src/workers/dwg.worker.ts")
+          source = path.read_text()
+          old = "    const savedMetadata = readSavedDwgMetadata(runtime, inputPath);"
+          new = """    // Avoid a second full DWG parse for larger drawings: metadata is optional,
+          // while the conversion itself must retain as much memory as possible.
+              const savedMetadata = input.byteLength <= 1024 * 1024
+                ? readSavedDwgMetadata(runtime, inputPath)
+                : { layerStates: null, savedView: null };"""
+          if old not in source:
+              raise SystemExit("Expected DWG metadata call was not found; refusing to patch.")
+          path.write_text(source.replace(old, new, 1))
+          print("Applied large-DWG single-parse memory optimization.")
+          PY
+
       - name: Build web app and sync Android
         working-directory: izcad
         run: npm run android:prepare
